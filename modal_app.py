@@ -14,13 +14,14 @@ def cpu_check():
 
     arr = np.random.default_rng(0).normal(size=(2000, 2000))
     info = {
-        "cuda_available": torch.cuda.is_available(),
+        "cuda_available": bool(torch.cuda.is_available()),
         "numpy_sum": float(arr.sum()),
-        "python": platform.python_version(),
-        "torch": torch.__version__,
+        "python": str(platform.python_version()),
+        "torch": str(torch.__version__),
     }
-    print(json.dumps(info))
-    return info
+    out = json.dumps(info)
+    print(out)
+    return out
 
 
 @app.local_entrypoint()
