@@ -13,6 +13,6 @@ Add these repository secrets (Settings -> Secrets and variables -> Actions):
 
 Actions -> **modal-compute** -> **Run workflow**.
 
-The log prints a JSON line with `torch`, `cuda_available`, `device`, `gpu_count`, `matmul_mean`, `numpy_sum`.
+The log prints a JSON line with `cuda_available`, `numpy_sum`, `python`, `torch`.
 
-Edit `modal_app.py` to change what gets computed. `gpu="T4"` can be changed to another Modal GPU (see modal.com/pricing).
+`main()` runs `cpu_check` (no GPU, works without a payment method). Modal requires a payment method on the account to run GPU functions: after adding one, change `main()` to call `gpu_check.remote()` (T4).
